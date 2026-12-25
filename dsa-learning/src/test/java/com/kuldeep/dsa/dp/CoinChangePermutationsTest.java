@@ -43,6 +43,15 @@ class CoinChangePermutationsTest {
     void invalidInputThrows() {
         assertThrows(IllegalArgumentException.class, () -> CoinChangePermutations.countWays(new int[] {1}, -1));
         assertThrows(IllegalArgumentException.class, () -> CoinChangePermutations.countWays(new int[] {-2}, 3));
+        assertThrows(IllegalArgumentException.class, () -> CoinChangePermutations.countWays(new int[] {0}, 3));
+    }
+
+    @Test
+    @DisplayName("[1,2], amount 91 -> 7540113804746346429; amount 92 -> ArithmeticException (overflow)")
+    void overflowThrowsInsteadOfWrapping() {
+        // Steps {1, 2}: ways(91) = F(92) fits in a long, ways(92) = F(93) does not.
+        assertEquals(7540113804746346429L, CoinChangePermutations.countWays(new int[] {1, 2}, 91));
+        assertThrows(ArithmeticException.class, () -> CoinChangePermutations.countWays(new int[] {1, 2}, 92));
     }
 
 }

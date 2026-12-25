@@ -11,7 +11,11 @@ package com.kuldeep.dsa.dp;
  *  - OUTER loop over amounts, INNER loop over coins: for each amount, any coin can be
  *    the LAST step, so ways[a] = sum of ways[a - coin].
  *  - This is the same recurrence as "climbing stairs with steps of size coins[]".
- *  - Uses long; the counts grow exponentially with the amount.
+ *  - Same recurrence as FoxJump and CombinationSumOrdered (ordered ways to reach a total).
+ *  - Uses long; the counts grow exponentially with the amount. Math.addExact makes an
+ *    overflowing count throw ArithmeticException instead of silently wrapping.
+ * Edge cases: amount < 0 or any coin <= 0 -> IllegalArgumentException (checked before any
+ *    recursion, so a 0 coin cannot recurse forever); null coins -> 1 way for amount 0, else 0.
  * Time: O(amount * coins) | Space: O(amount)
  */
 public final class CoinChangePermutations {
@@ -29,15 +33,11 @@ public final class CoinChangePermutations {
         if (coins == null) {
             return ways[amount];
         }
-        for (int coin : coins) {
-            if (coin <= 0) {
-                throw new IllegalArgumentException("coins must be positive");
-            }
-        }
+        requirePositive(coins);
         for (int a = 1; a <= amount; a++) {
             for (int coin : coins) {
                 if (coin <= a) {
-                    ways[a] += ways[a - coin];
+                    ways[a] = Math.addExact(ways[a], ways[a - coin]);
                 }
             }
         }
@@ -52,7 +52,16 @@ public final class CoinChangePermutations {
         if (coins == null) {
             return amount == 0 ? 1 : 0;
         }
+        requirePositive(coins);
         return recurse(coins, amount);
+    }
+
+    private static void requirePositive(int[] coins) {
+        for (int coin : coins) {
+            if (coin <= 0) {
+                throw new IllegalArgumentException("coins must be positive");
+            }
+        }
     }
 
     private static long recurse(int[] coins, int remaining) {
@@ -64,7 +73,7 @@ public final class CoinChangePermutations {
         }
         long count = 0;
         for (int coin : coins) {
-            count += recurse(coins, remaining - coin);
+            count = Math.addExact(count, recurse(coins, remaining - coin));
         }
         return count;
     }

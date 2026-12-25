@@ -20,6 +20,7 @@ package com.kuldeep.dsa.dp;
  *   - Return a long.
  *   - amount == 0 returns 1, even if coins is null.
  *   - A negative amount or any coin <= 0 throws IllegalArgumentException.
+ *   - If a count overflows a long, throw ArithmeticException (do not let it wrap around).
  */
 public final class CoinChangePermutations {
 

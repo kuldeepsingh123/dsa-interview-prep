@@ -3,6 +3,7 @@ package com.kuldeep.dsa.dp;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
+import java.util.stream.IntStream;
 import org.junit.jupiter.api.Test;
 
 class CoinChangeCombinationsTest {
@@ -37,6 +38,22 @@ class CoinChangeCombinationsTest {
     void invalidInputThrows() {
         assertThrows(IllegalArgumentException.class, () -> CoinChangeCombinations.countWays(new int[] {1}, -1));
         assertThrows(IllegalArgumentException.class, () -> CoinChangeCombinations.countWays(new int[] {0}, 3));
+        assertThrows(IllegalArgumentException.class, () -> CoinChangeCombinations.countWays(new int[] {-1}, 3));
+    }
+
+    @Test
+    void recursiveRejectsNonPositiveCoinsInsteadOfOverflowingTheStack() {
+        assertThrows(IllegalArgumentException.class, () -> CoinChangeCombinations.countWaysRecursive(new int[] {0}, 3));
+        assertThrows(IllegalArgumentException.class, () -> CoinChangeCombinations.countWaysRecursive(new int[] {-1}, 3));
+        assertThrows(IllegalArgumentException.class, () -> CoinChangeCombinations.countWaysRecursive(new int[] {1, 0}, 3));
+    }
+
+    @Test
+    void overflowThrowsInsteadOfWrapping() {
+        // Coins 1..n count the partitions of n: p(405) fits in a long, p(406) does not.
+        assertEquals(9147679068859117602L, CoinChangeCombinations.countWays(IntStream.rangeClosed(1, 405).toArray(), 405));
+        assertThrows(ArithmeticException.class,
+                () -> CoinChangeCombinations.countWays(IntStream.rangeClosed(1, 406).toArray(), 406));
     }
 
     @Test

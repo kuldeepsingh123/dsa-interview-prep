@@ -16,7 +16,6 @@ class FoxJumpTest {
     @DisplayName("crossLog(3) -> 7 (distance 4); crossLog(2) -> 4 (distance 3)")
     void crossLogCoversLengthPlusOne() {
         assertEquals(7, FoxJump.crossLog(3));                 // distance 4, default jumps 1/2/3
-        assertEquals(7, FoxJump.crossLog(3, ONE_TWO_THREE));
         assertEquals(FoxJump.countWays(4, ONE_TWO_THREE), FoxJump.crossLog(3));
         assertEquals(4, FoxJump.crossLog(2));                 // distance 3
     }
@@ -29,34 +28,42 @@ class FoxJumpTest {
     }
 
     @Test
-    @DisplayName("listJumpSequences(4, [1,2,3]) and crossLogSequences(3, ...) -> the 7 sequences in order")
+    @DisplayName("listJumpSequences(4, [1,2,3]) -> the 7 sequences in order")
     void listsJumpSequences() {
         List<List<Integer>> expected = List.of(
                 List.of(1, 1, 1, 1), List.of(1, 1, 2), List.of(1, 2, 1), List.of(1, 3),
                 List.of(2, 1, 1), List.of(2, 2), List.of(3, 1));
         assertEquals(expected, FoxJump.listJumpSequences(4, ONE_TWO_THREE));
-        assertEquals(expected, FoxJump.crossLogSequences(3, ONE_TWO_THREE));
     }
 
     @Test
-    @DisplayName("log length 0 (distance 1): jumps [1,2] -> 1 way [[1]]; jumps [2] -> 0")
+    @DisplayName("crossLog(0) -> 1 (distance 1); countWays(1, [2]) -> 0; listJumpSequences(1, [1,2]) -> [[1]]")
     void zeroLengthLogNeedsOneJumpOfSizeOne() {
-        assertEquals(1, FoxJump.crossLog(0, new int[] {1, 2}));
-        assertEquals(0, FoxJump.crossLog(0, new int[] {2}));
-        assertEquals(List.of(List.of(1)), FoxJump.crossLogSequences(0, new int[] {1, 2}));
+        assertEquals(1, FoxJump.crossLog(0));                                   // distance 1: [[1]]
+        assertEquals(0, FoxJump.countWays(1, new int[] {2}));
+        assertEquals(List.of(List.of(1)), FoxJump.listJumpSequences(1, new int[] {1, 2}));
     }
 
     @Test
-    @DisplayName("log length 79, jumps [1,2] -> 37889062373143906 (needs long)")
-    void largeLogUsesLong() {
-        assertEquals(37889062373143906L, FoxJump.crossLog(79, new int[] {1, 2}));
+    @DisplayName("countWays(80, [1,2]) -> 37889062373143906 (needs long)")
+    void largeDistanceUsesLong() {
+        assertEquals(37889062373143906L, FoxJump.countWays(80, new int[] {1, 2}));
+    }
+
+    @Test
+    @DisplayName("countWays(91, [1,2]) fits; countWays(92, [1,2]) and crossLog(72) -> ArithmeticException (overflow)")
+    void overflowThrowsInsteadOfWrapping() {
+        // Jumps {1, 2}: distance 91 = F(92) fits in a long, distance 92 = F(93) does not.
+        assertEquals(7540113804746346429L, FoxJump.countWays(91, new int[] {1, 2}));
+        assertThrows(ArithmeticException.class, () -> FoxJump.countWays(92, new int[] {1, 2}));
+        // crossLog uses {1, 2, 3}: distance 73 is the first that overflows, i.e. log length 72.
+        assertThrows(ArithmeticException.class, () -> FoxJump.crossLog(72));
     }
 
     @Test
     @DisplayName("negative length / distance, null / empty jumps, jump <= 0 -> IllegalArgumentException")
     void invalidInputThrows() {
         assertThrows(IllegalArgumentException.class, () -> FoxJump.crossLog(-1));
-        assertThrows(IllegalArgumentException.class, () -> FoxJump.crossLogSequences(-1, ONE_TWO_THREE));
         assertThrows(IllegalArgumentException.class, () -> FoxJump.countWays(-1, ONE_TWO_THREE));
         assertThrows(IllegalArgumentException.class, () -> FoxJump.countWays(3, null));
         assertThrows(IllegalArgumentException.class, () -> FoxJump.countWays(3, new int[0]));

@@ -9,11 +9,10 @@ import java.util.List;
  * FAR BANK, which is L + 1 units away. Each jump must be one of the allowed sizes. Count and
  * list the distinct jump sequences; order matters (1+2 and 2+1 are different).
  *
- * Core methods (take the exact distance to cover):
- *   - countWays(distance, jumps), listJumpSequences(distance, jumps)
- * Wrappers for the log problem (distance = logLength + 1):
- *   - crossLog(logLength) with jump sizes {1, 2, 3}; crossLog(logLength, jumps);
- *     crossLogSequences(logLength, jumps)
+ * Methods:
+ *   - countWays(distance, jumps), listJumpSequences(distance, jumps): exact distance to cover.
+ *   - crossLog(logLength): the log problem with jump sizes {1, 2, 3}, i.e. distance
+ *     logLength + 1.
  *
  * Sequences are listed in the order you get by trying jump sizes in the order given.
  *
@@ -28,7 +27,8 @@ import java.util.List;
  *   Output: 4
  *
  * Constraints:
- *   - Return counts as long (they grow very fast).
+ *   - Return counts as long (they grow very fast). If a count overflows a long, throw
+ *     ArithmeticException (do not let it wrap around).
  *   - Distance 0 has exactly one sequence: the empty one.
  *   - Negative distance or log length, null/empty jumps, or any jump <= 0 throw
  *     IllegalArgumentException.
@@ -40,16 +40,6 @@ public final class FoxJump {
 
     /** Ways to cross a log of this length with jumps of 1, 2 or 3. */
     public static long crossLog(int logLength) {
-        throw new UnsupportedOperationException("TODO: implement");
-    }
-
-    /** Ways to cross a log of this length with the given jumps. */
-    public static long crossLog(int logLength, int[] jumps) {
-        throw new UnsupportedOperationException("TODO: implement");
-    }
-
-    /** Every jump sequence that crosses the log. */
-    public static List<List<Integer>> crossLogSequences(int logLength, int[] jumps) {
         throw new UnsupportedOperationException("TODO: implement");
     }
 

@@ -18,9 +18,9 @@ package com.kuldeep.dsa.dp;
  *
  * Constraints:
  *   - 0 <= amount <= 10^4; 1 <= coins[i] <= 2^31 - 1.
+ *   - A negative amount or any coin <= 0 throws IllegalArgumentException (even when amount is 0).
  *   - amount == 0 returns 0 (even if coins is null).
  *   - null or empty coins with amount > 0 returns -1.
- *   - A negative amount throws IllegalArgumentException.
  */
 public final class MinCoinChange {
 

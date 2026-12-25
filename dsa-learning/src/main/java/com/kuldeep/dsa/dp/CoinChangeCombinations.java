@@ -21,6 +21,7 @@ package com.kuldeep.dsa.dp;
  *   - amount == 0 returns 1 (use no coins), even if coins is null.
  *   - null coins with amount > 0 returns 0.
  *   - A negative amount or any coin <= 0 throws IllegalArgumentException.
+ *   - If a count overflows a long, throw ArithmeticException (do not let it wrap around).
  */
 public final class CoinChangeCombinations {
 

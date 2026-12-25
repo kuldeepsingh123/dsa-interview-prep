@@ -12,6 +12,8 @@ import java.util.Arrays;
  *  - Fill dp[1..amount] with "infinity" (amount + 1 is safely larger than any answer).
  *  - For each amount a and each coin c <= a: dp[a] = min(dp[a], dp[a - c] + 1).
  *  - Greedy (largest coin first) is WRONG in general, e.g. coins [1,3,4], amount 6.
+ * Edge cases: amount < 0 or any coin <= 0 -> IllegalArgumentException (same rule as the other
+ *    dp classes; checked even when amount is 0); amount 0 -> 0; null or empty coins -> -1.
  * Time: O(amount * coins) | Space: O(amount)
  */
 public final class MinCoinChange {
@@ -24,6 +26,7 @@ public final class MinCoinChange {
         if (amount < 0) {
             throw new IllegalArgumentException("amount must not be negative");
         }
+        requirePositive(coins);
         if (amount == 0) {
             return 0;
         }
@@ -36,7 +39,7 @@ public final class MinCoinChange {
         dp[0] = 0;
         for (int a = 1; a <= amount; a++) {
             for (int coin : coins) {
-                if (coin > 0 && coin <= a && dp[a - coin] != impossible) {
+                if (coin <= a && dp[a - coin] != impossible) {
                     dp[a] = Math.min(dp[a], dp[a - coin] + 1);
                 }
             }
@@ -49,6 +52,7 @@ public final class MinCoinChange {
         if (amount < 0) {
             throw new IllegalArgumentException("amount must not be negative");
         }
+        requirePositive(coins);
         if (coins == null) {
             return amount == 0 ? 0 : -1;
         }
@@ -62,7 +66,7 @@ public final class MinCoinChange {
         }
         int best = Integer.MAX_VALUE;
         for (int coin : coins) {
-            if (coin > 0 && coin <= remaining) {
+            if (coin <= remaining) {
                 int sub = recurse(coins, remaining - coin);
                 if (sub != Integer.MAX_VALUE) {
                     best = Math.min(best, sub + 1);
@@ -70,5 +74,17 @@ public final class MinCoinChange {
             }
         }
         return best;
+    }
+
+    /** null is allowed (no coins); otherwise every coin must be positive. */
+    private static void requirePositive(int[] coins) {
+        if (coins == null) {
+            return;
+        }
+        for (int coin : coins) {
+            if (coin <= 0) {
+                throw new IllegalArgumentException("coins must be positive");
+            }
+        }
     }
 }

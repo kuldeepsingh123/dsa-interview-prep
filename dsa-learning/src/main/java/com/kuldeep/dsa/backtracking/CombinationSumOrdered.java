@@ -28,6 +28,7 @@ import java.util.List;
  *   - countWays: negative target returns 0; null/empty candidates return 1 if target == 0, else 0.
  *   - listSequences: null/empty candidates or negative target return an empty list.
  *   - Otherwise, any candidate <= 0 throws IllegalArgumentException.
+ *   - If countWays overflows a long, throw ArithmeticException (do not let it wrap around).
  */
 public final class CombinationSumOrdered {
 

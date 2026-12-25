@@ -18,7 +18,9 @@ import java.util.List;
  *  - listSequences: the CombinationSum template, but each level loops over ALL candidates
  *    (no start index), which is exactly what makes order matter.
  *  - Duplicate candidate values are removed first so they do not double-count.
- *  - Counts grow exponentially, so long is used.
+ *  - Same recurrence as CoinChangePermutations and FoxJump (ordered ways to reach a total).
+ *  - Counts grow exponentially, so long is used; Math.addExact makes an overflowing count
+ *    throw ArithmeticException instead of silently wrapping.
  * Time: countWays O(T * n); listSequences O(n^(T/m)), m = smallest candidate
  * Space: countWays O(T); listSequences O(T/m) recursion depth (output not counted)
  */
@@ -43,7 +45,7 @@ public final class CombinationSumOrdered {
                 if (candidate > t) {
                     break;
                 }
-                ways[t] += ways[t - candidate];
+                ways[t] = Math.addExact(ways[t], ways[t - candidate]);
             }
         }
         return ways[target];

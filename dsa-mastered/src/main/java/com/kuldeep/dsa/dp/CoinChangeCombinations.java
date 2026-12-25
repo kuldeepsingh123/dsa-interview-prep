@@ -10,8 +10,11 @@ package com.kuldeep.dsa.dp;
  *  - OUTER loop over coins, INNER loop over amounts: each coin is "introduced" once,
  *    so a combination is always built in coin order and never counted twice.
  *  - ways[a] += ways[a - coin].
- *  - Swap the loops and you count permutations instead (see CoinChangePermutations).
- *  - Counts can grow fast, so long is used.
+ *  - Swap the loops -> CoinChangePermutations.
+ *  - Counts can grow fast, so long is used; Math.addExact makes an overflowing count throw
+ *    ArithmeticException instead of silently wrapping.
+ * Edge cases: amount < 0 or any coin <= 0 -> IllegalArgumentException (checked before any
+ *    recursion, so a 0 coin cannot recurse forever); null coins -> 1 way for amount 0, else 0.
  * Time: O(coins * amount) | Space: O(amount)
  */
 public final class CoinChangeCombinations {
@@ -34,7 +37,7 @@ public final class CoinChangeCombinations {
                 throw new IllegalArgumentException("coins must be positive");
             }
             for (int a = coin; a <= amount; a++) {
-                ways[a] += ways[a - coin];
+                ways[a] = Math.addExact(ways[a], ways[a - coin]);
             }
         }
         return ways[amount];
@@ -48,7 +51,16 @@ public final class CoinChangeCombinations {
         if (coins == null) {
             return amount == 0 ? 1 : 0;
         }
+        requirePositive(coins);
         return recurse(coins, amount, 0);
+    }
+
+    private static void requirePositive(int[] coins) {
+        for (int coin : coins) {
+            if (coin <= 0) {
+                throw new IllegalArgumentException("coins must be positive");
+            }
+        }
     }
 
     private static long recurse(int[] coins, int remaining, int start) {
@@ -60,7 +72,7 @@ public final class CoinChangeCombinations {
         }
         long count = 0;
         for (int i = start; i < coins.length; i++) {
-            count += recurse(coins, remaining - coins[i], i); // i, not i + 1: reuse allowed
+            count = Math.addExact(count, recurse(coins, remaining - coins[i], i)); // i: reuse allowed
         }
         return count;
     }

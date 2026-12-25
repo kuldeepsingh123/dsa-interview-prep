@@ -38,6 +38,17 @@ class MinCoinChangeTest {
     }
 
     @Test
+    void nonPositiveCoinsThrow() {
+        assertThrows(IllegalArgumentException.class, () -> MinCoinChange.coinChange(new int[] {0}, 3));
+        assertThrows(IllegalArgumentException.class, () -> MinCoinChange.coinChange(new int[] {-1}, 3));
+        assertThrows(IllegalArgumentException.class, () -> MinCoinChange.coinChange(new int[] {1, 0}, 3));
+        assertThrows(IllegalArgumentException.class, () -> MinCoinChange.coinChange(new int[] {0}, 0));
+        assertThrows(IllegalArgumentException.class, () -> MinCoinChange.coinChangeRecursive(new int[] {0}, 3));
+        assertThrows(IllegalArgumentException.class, () -> MinCoinChange.coinChangeRecursive(new int[] {-1}, 3));
+        assertThrows(IllegalArgumentException.class, () -> MinCoinChange.coinChangeRecursive(new int[] {1, 0}, 3));
+    }
+
+    @Test
     void recursiveMatchesForSmallAmounts() {
         int[] coins = {1, 3, 4};
         for (int amount = 0; amount <= 15; amount++) {

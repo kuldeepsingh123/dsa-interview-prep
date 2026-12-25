@@ -44,4 +44,13 @@ class MinCoinChangeTest {
         assertThrows(IllegalArgumentException.class, () -> MinCoinChange.coinChange(new int[] {1}, -1));
     }
 
+    @Test
+    @DisplayName("coin <= 0 ([0], [-1], [1,0], even with amount 0) -> IllegalArgumentException")
+    void nonPositiveCoinsThrow() {
+        assertThrows(IllegalArgumentException.class, () -> MinCoinChange.coinChange(new int[] {0}, 3));
+        assertThrows(IllegalArgumentException.class, () -> MinCoinChange.coinChange(new int[] {-1}, 3));
+        assertThrows(IllegalArgumentException.class, () -> MinCoinChange.coinChange(new int[] {1, 0}, 3));
+        assertThrows(IllegalArgumentException.class, () -> MinCoinChange.coinChange(new int[] {0}, 0));
+    }
+
 }

@@ -41,6 +41,13 @@ class CombinationSumOrderedTest {
     }
 
     @Test
+    void overflowThrowsInsteadOfWrapping() {
+        // Steps {1, 2}: target 91 = F(92) fits in a long, target 92 = F(93) does not.
+        assertEquals(7540113804746346429L, CombinationSumOrdered.countWays(new int[] {1, 2}, 91));
+        assertThrows(ArithmeticException.class, () -> CombinationSumOrdered.countWays(new int[] {1, 2}, 92));
+    }
+
+    @Test
     void duplicateCandidatesDoNotDuplicateResults() {
         assertEquals(List.of(List.of(2, 2)), CombinationSumOrdered.listSequences(new int[] {2, 2}, 4));
         assertEquals(1, CombinationSumOrdered.countWays(new int[] {2, 2}, 4));
