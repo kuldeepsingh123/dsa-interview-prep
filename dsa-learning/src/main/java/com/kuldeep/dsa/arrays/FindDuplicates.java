@@ -31,4 +31,12 @@ public final class FindDuplicates {
     public static List<Integer> findDuplicates(int[] nums) {
         throw new UnsupportedOperationException("TODO: implement");
     }
+
+    /**
+     * Brute force: compare each element with every later element. Expected O(n^2) time.
+     * Return each duplicate once, in order of its FIRST occurrence.
+     */
+    public static List<Integer> findDuplicatesBruteForce(int[] nums) {
+        throw new UnsupportedOperationException("TODO: implement");
+    }
 }
