@@ -17,6 +17,19 @@ import java.util.Set;
  *  - Store duplicates in a LinkedHashSet so each is reported once, in order.
  *  - Brute force compares every pair (useful to explain why hashing wins).
  * Time: O(n) | Space: O(n)
+ *
+ * Note:-
+ * The HashSet version is better. It's the one to write in an interview, and you can mention the brute-force version as your starting point.
+ * 	                HashSet (optimal)	                Brute force
+ * Time	            O(n), one pass	                    O(n²), nested loops (worse once you add duplicates.contains())
+ * Space	        O(n) for the sets	                O(1) extra, apart from the result
+ * n = 100,000	    about 100k operations, instant	    about 5 billion comparisons, times out on Codility
+ *
+ * Why it's fast: seen.add(num) returns false if the number is already present, so detection costs O(1) per element. LinkedHashSet records each duplicate once and keeps insertion order.
+ *
+ * An order difference most people miss: the two methods can return different orders.
+ * 1- [2, 1, 1, 2] → HashSet gives [1, 2] (order of the second occurrence). Brute force gives [2, 1] (order of the first occurrence).
+ * 2- If the interviewer cares about order, say this out loud. It shows attention to detail.
  */
 public final class FindDuplicates {
 
