@@ -1,28 +1,34 @@
 package com.kuldeep.dsa.dp;
 
 /**
- * Problem: 0/1 Knapsack. Given item weights and values and a bag capacity, choose a
- *          subset (each item at most once) with total weight <= capacity and maximum value.
- * Example: weights [1, 3, 4, 5], values [1, 4, 5, 7], capacity 7 -> 9 (items of weight 3 + 4)
- * Pattern: Dynamic programming (take / skip)
- * Approach:
- *  - dp[w] = best value achievable with capacity w using the items processed so far.
- *  - For each item, either skip it (dp[w]) or take it (value + dp[w - weight]).
- *  - Loop capacity from HIGH to LOW so each item is used at most once
- *    (looping low to high would turn this into the unbounded knapsack).
- *  - The 2D table version and plain recursion are kept for explanation.
- * Time: O(n * W) | Space: O(W)
+ * Classic: 0/1 Knapsack (Medium)
+ *
+ * Given n items with weights[i] and values[i], and a knapsack of the given capacity, return
+ * the maximum total value of items whose total weight is <= capacity. Each item can be
+ * taken at most once (0/1: take it or leave it).
+ *
+ * Example 1: Input: weights = [1,3,4,5], values = [1,4,5,7], capacity = 7  Output: 9
+ *            Explanation: take the items of weight 3 and 4 (values 4 + 5)
+ * Example 2: Input: weights = [10,20,30], values = [60,100,120], capacity = 50  Output: 220
+ *            Explanation: take the items of weight 20 and 30 (values 100 + 120)
+ *
+ * Constraints: weights.length == values.length; 0 <= n <= 100; 1 <= weights[i] <= 1000;
+ *              0 <= values[i] <= 1000; 0 <= capacity <= 1000
+ *
+ * Approach: DP over items. dp[w] = best value with capacity w; for each item, take it
+ * (value + dp[w - weight]) or skip it (dp[w]). maxValue2D keeps the full table
+ * dp[i][w] (first i items, capacity w), which is easier to explain first.
+ * Time: O(n * capacity)  Space: O(capacity) for maxValue, O(n * capacity) for maxValue2D
  */
 public final class Knapsack {
 
     private Knapsack() {
     }
 
-    /** Optimal: 1D DP, capacity iterated backwards. */
     public static int maxValue(int[] weights, int[] values, int capacity) {
-        validate(weights, values, capacity);
         int[] dp = new int[capacity + 1];
         for (int item = 0; item < weights.length; item++) {
+            // iterate capacity backwards so each item is used at most once
             for (int w = capacity; w >= weights[item]; w--) {
                 dp[w] = Math.max(dp[w], values[item] + dp[w - weights[item]]);
             }
@@ -30,53 +36,17 @@ public final class Knapsack {
         return dp[capacity];
     }
 
-    /** 2D DP table: dp[i][w] = best value using the first i items with capacity w. */
     public static int maxValue2D(int[] weights, int[] values, int capacity) {
-        validate(weights, values, capacity);
         int n = weights.length;
-        int[][] dp = new int[n + 1][capacity + 1];
+        int[][] dp = new int[n + 1][capacity + 1]; // row 0 = no items -> value 0
         for (int i = 1; i <= n; i++) {
-            int weight = weights[i - 1];
-            int value = values[i - 1];
             for (int w = 0; w <= capacity; w++) {
-                dp[i][w] = dp[i - 1][w]; // skip item
-                if (weight <= w) {
-                    dp[i][w] = Math.max(dp[i][w], value + dp[i - 1][w - weight]); // take item
+                dp[i][w] = dp[i - 1][w]; // skip item i - 1
+                if (weights[i - 1] <= w) {
+                    dp[i][w] = Math.max(dp[i][w], values[i - 1] + dp[i - 1][w - weights[i - 1]]);
                 }
             }
         }
         return dp[n][capacity];
-    }
-
-    /** Brute force recursion: try take/skip for every item. O(2^n). */
-    public static int maxValueRecursive(int[] weights, int[] values, int capacity) {
-        validate(weights, values, capacity);
-        return recurse(weights, values, capacity, weights.length - 1);
-    }
-
-    private static int recurse(int[] weights, int[] values, int capacity, int index) {
-        if (index < 0 || capacity == 0) {
-            return 0;
-        }
-        int skip = recurse(weights, values, capacity, index - 1);
-        if (weights[index] > capacity) {
-            return skip;
-        }
-        int take = values[index] + recurse(weights, values, capacity - weights[index], index - 1);
-        return Math.max(skip, take);
-    }
-
-    private static void validate(int[] weights, int[] values, int capacity) {
-        if (weights == null || values == null || weights.length != values.length) {
-            throw new IllegalArgumentException("weights and values must be non-null and the same length");
-        }
-        if (capacity < 0) {
-            throw new IllegalArgumentException("capacity must not be negative");
-        }
-        for (int weight : weights) {
-            if (weight <= 0) {
-                throw new IllegalArgumentException("weights must be positive");
-            }
-        }
     }
 }

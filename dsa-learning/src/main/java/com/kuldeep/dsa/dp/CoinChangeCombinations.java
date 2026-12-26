@@ -1,27 +1,19 @@
 package com.kuldeep.dsa.dp;
 
 /**
- * Coin Change II (LeetCode 518, Medium)
+ * 518. Coin Change II (Medium): https://leetcode.com/problems/coin-change-ii/
  *
- * Given coin denominations (unlimited supply of each) and an amount, return the number of
- * COMBINATIONS that make up the amount. Order does not matter: 1+2 and 2+1 are the same way.
+ * Given coin denominations and an amount, return the number of combinations that make up
+ * that amount (0 if none). You have an infinite number of each coin. Order does not matter:
+ * 1 + 2 and 2 + 1 are the same combination.
  *
- * Example 1:
- *   Input:  coins = [1, 2, 5], amount = 5
- *   Output: 4   (5, 2+2+1, 2+1+1+1, 1+1+1+1+1)
- * Example 2:
- *   Input:  coins = [2], amount = 3
- *   Output: 0
- * Example 3:
- *   Input:  coins = [1, 5, 10, 25, 50], amount = 100
- *   Output: 292
+ * Example 1: Input: coins = [1,2,5], amount = 5  Output: 4
+ *            Explanation: 5 = 5 = 2 + 2 + 1 = 2 + 1 + 1 + 1 = 1 + 1 + 1 + 1 + 1
+ * Example 2: Input: coins = [2], amount = 3  Output: 0
+ * Example 3: Input: coins = [10], amount = 10  Output: 1
  *
- * Constraints:
- *   - Return a long.
- *   - amount == 0 returns 1 (use no coins), even if coins is null.
- *   - null coins with amount > 0 returns 0.
- *   - A negative amount or any coin <= 0 throws IllegalArgumentException.
- *   - If a count overflows a long, throw ArithmeticException (do not let it wrap around).
+ * Constraints: 1 <= coins.length <= 300; 1 <= coins[i] <= 5000; all coins are distinct;
+ *              0 <= amount <= 5000. Returns a long (LeetCode's answers fit in an int).
  */
 public final class CoinChangeCombinations {
 

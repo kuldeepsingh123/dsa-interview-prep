@@ -1,26 +1,19 @@
 package com.kuldeep.dsa.dp;
 
 /**
- * 0/1 Knapsack (classic; no direct LeetCode equivalent)
+ * Classic: 0/1 Knapsack (Medium)
  *
- * Given item weights, item values and a bag capacity, choose a subset of items (each item at
- * most once) whose total weight is <= capacity and whose total value is as large as possible.
- * Return that value.
+ * Given n items with weights[i] and values[i], and a knapsack of the given capacity, return
+ * the maximum total value of items whose total weight is <= capacity. Each item can be
+ * taken at most once (0/1: take it or leave it).
  *
- * Example 1:
- *   Input:  weights = [1, 3, 4, 5], values = [1, 4, 5, 7], capacity = 7
- *   Output: 9   (weights 3 + 4)
- * Example 2:
- *   Input:  weights = [10, 20, 30], values = [60, 100, 120], capacity = 50
- *   Output: 220
- * Example 3:
- *   Input:  weights = [1], values = [10], capacity = 3
- *   Output: 10   (the item can be used only once)
+ * Example 1: Input: weights = [1,3,4,5], values = [1,4,5,7], capacity = 7  Output: 9
+ *            Explanation: take the items of weight 3 and 4 (values 4 + 5)
+ * Example 2: Input: weights = [10,20,30], values = [60,100,120], capacity = 50  Output: 220
+ *            Explanation: take the items of weight 20 and 30 (values 100 + 120)
  *
- * Constraints:
- *   - 0 <= capacity <= 10^4; 0 <= items <= 100.
- *   - Throw IllegalArgumentException if either array is null, the lengths differ,
- *     capacity < 0, or any weight <= 0.
+ * Constraints: weights.length == values.length; 0 <= n <= 100; 1 <= weights[i] <= 1000;
+ *              0 <= values[i] <= 1000; 0 <= capacity <= 1000
  */
 public final class Knapsack {
 
@@ -28,6 +21,10 @@ public final class Knapsack {
     }
 
     public static int maxValue(int[] weights, int[] values, int capacity) {
+        throw new UnsupportedOperationException("TODO: implement");
+    }
+
+    public static int maxValue2D(int[] weights, int[] values, int capacity) {
         throw new UnsupportedOperationException("TODO: implement");
     }
 }

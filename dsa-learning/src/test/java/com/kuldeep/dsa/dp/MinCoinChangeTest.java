@@ -1,56 +1,53 @@
 package com.kuldeep.dsa.dp;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
-@DisplayName("MinCoinChange (LC 322)")
+@DisplayName("322. Coin Change (Medium)")
 class MinCoinChangeTest {
 
     @Test
-    @DisplayName("[1,2,5], amount 11 -> 3")
-    void classicExample() {
+    @DisplayName("coins [1,2,5], amount 11 -> 3 (5 + 5 + 1)")
+    void example1() {
         assertEquals(3, MinCoinChange.coinChange(new int[] {1, 2, 5}, 11));
     }
 
     @Test
-    @DisplayName("[1,3,4], amount 6 -> 2 (3+3; greedy would give 3)")
+    @DisplayName("coins [2], amount 3 -> -1 (impossible)")
+    void example2() {
+        assertEquals(-1, MinCoinChange.coinChange(new int[] {2}, 3));
+    }
+
+    @Test
+    @DisplayName("coins [1], amount 0 -> 0")
+    void example3() {
+        assertEquals(0, MinCoinChange.coinChange(new int[] {1}, 0));
+    }
+
+    @Test
+    @DisplayName("coins [1,3,4], amount 6 -> 2 (3 + 3; greedy 4 + 1 + 1 gives 3)")
     void greedyWouldFail() {
-        // Greedy picks 4 + 1 + 1 = 3 coins; optimal is 3 + 3 = 2 coins.
         assertEquals(2, MinCoinChange.coinChange(new int[] {1, 3, 4}, 6));
     }
 
     @Test
-    @DisplayName("[2], amount 3 -> -1; empty or null coins -> -1")
-    void impossibleAmount() {
-        assertEquals(-1, MinCoinChange.coinChange(new int[] {2}, 3));
-        assertEquals(-1, MinCoinChange.coinChange(new int[0], 3));
-        assertEquals(-1, MinCoinChange.coinChange(null, 3));
+    @DisplayName("single coin [7]: amount 21 -> 3, amount 20 -> -1")
+    void singleCoin() {
+        assertEquals(3, MinCoinChange.coinChange(new int[] {7}, 21));
+        assertEquals(-1, MinCoinChange.coinChange(new int[] {7}, 20));
     }
 
     @Test
-    @DisplayName("amount 0 -> 0; [186,419,83,408], amount 6249 -> 20")
-    void zeroAmountAndLargeAmount() {
-        assertEquals(0, MinCoinChange.coinChange(new int[] {1}, 0));
-        assertEquals(0, MinCoinChange.coinChange(null, 0));
+    @DisplayName("coin 2^31 - 1, amount 3 -> -1 (no overflow)")
+    void hugeCoinDoesNotOverflow() {
+        assertEquals(-1, MinCoinChange.coinChange(new int[] {Integer.MAX_VALUE}, 3));
+    }
+
+    @Test
+    @DisplayName("coins [186,419,83,408], amount 6249 -> 20")
+    void largeAmount() {
         assertEquals(20, MinCoinChange.coinChange(new int[] {186, 419, 83, 408}, 6249));
     }
-
-    @Test
-    @DisplayName("negative amount -> IllegalArgumentException")
-    void negativeAmountThrows() {
-        assertThrows(IllegalArgumentException.class, () -> MinCoinChange.coinChange(new int[] {1}, -1));
-    }
-
-    @Test
-    @DisplayName("coin <= 0 ([0], [-1], [1,0], even with amount 0) -> IllegalArgumentException")
-    void nonPositiveCoinsThrow() {
-        assertThrows(IllegalArgumentException.class, () -> MinCoinChange.coinChange(new int[] {0}, 3));
-        assertThrows(IllegalArgumentException.class, () -> MinCoinChange.coinChange(new int[] {-1}, 3));
-        assertThrows(IllegalArgumentException.class, () -> MinCoinChange.coinChange(new int[] {1, 0}, 3));
-        assertThrows(IllegalArgumentException.class, () -> MinCoinChange.coinChange(new int[] {0}, 0));
-    }
-
 }

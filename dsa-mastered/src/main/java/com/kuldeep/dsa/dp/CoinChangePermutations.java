@@ -1,80 +1,38 @@
 package com.kuldeep.dsa.dp;
 
 /**
- * Problem: Count the number of ordered ways to make an amount from coins with unlimited
- *          supply, where ORDER MATTERS (1+2 and 2+1 are different). (LeetCode 377, Combination Sum IV)
- * Example: coins [1, 2, 3], amount 4 -> 7
- *          (1111, 112, 121, 211, 22, 13, 31)
- * Pattern: Dynamic programming (counting sequences)
- * Approach:
- *  - ways[a] = number of ordered sequences that sum to a; ways[0] = 1.
- *  - OUTER loop over amounts, INNER loop over coins: for each amount, any coin can be
- *    the LAST step, so ways[a] = sum of ways[a - coin].
- *  - This is the same recurrence as "climbing stairs with steps of size coins[]".
- *  - Same recurrence as FoxJump and CombinationSumOrdered (ordered ways to reach a total).
- *  - Uses long; the counts grow exponentially with the amount. Math.addExact makes an
- *    overflowing count throw ArithmeticException instead of silently wrapping.
- * Edge cases: amount < 0 or any coin <= 0 -> IllegalArgumentException (checked before any
- *    recursion, so a 0 coin cannot recurse forever); null coins -> 1 way for amount 0, else 0.
- * Time: O(amount * coins) | Space: O(amount)
+ * 377. Combination Sum IV (Medium): https://leetcode.com/problems/combination-sum-iv/
+ *
+ * Given distinct coin values (LeetCode: nums) and an amount (LeetCode: target), return the
+ * number of ORDERED sequences of coins that sum to the amount. Each coin can be used any
+ * number of times, and 1 + 2 and 2 + 1 count as different sequences.
+ *
+ * Example 1: Input: coins = [1,2,3], amount = 4  Output: 7
+ *            Explanation: (1,1,1,1) (1,1,2) (1,2,1) (1,3) (2,1,1) (2,2) (3,1)
+ * Example 2: Input: coins = [9], amount = 3  Output: 0
+ *
+ * Constraints: 1 <= coins.length <= 200; 1 <= coins[i] <= 1000; all coins are distinct;
+ *              1 <= amount <= 1000. Returns a long (LeetCode's answers fit in an int).
+ *
+ * Approach: DP. ways[a] = ordered sequences that sum to a, ways[0] = 1. Amounts in the OUTER
+ * loop: any coin can be the LAST step, so ways[a] = sum of ways[a - coin].
+ * Time: O(amount * coins)  Space: O(amount)
  */
 public final class CoinChangePermutations {
 
     private CoinChangePermutations() {
     }
 
-    /** Optimal: 1D DP, amounts in the outer loop. */
     public static long countWays(int[] coins, int amount) {
-        if (amount < 0) {
-            throw new IllegalArgumentException("amount must not be negative");
-        }
         long[] ways = new long[amount + 1];
         ways[0] = 1;
-        if (coins == null) {
-            return ways[amount];
-        }
-        requirePositive(coins);
-        for (int a = 1; a <= amount; a++) {
+        for (int a = 1; a <= amount; a++) { // amounts in the outer loop -> order matters
             for (int coin : coins) {
                 if (coin <= a) {
-                    ways[a] = Math.addExact(ways[a], ways[a - coin]);
+                    ways[a] += ways[a - coin];
                 }
             }
         }
         return ways[amount];
-    }
-
-    /** Brute force recursion without a start index (permutations). Exponential. */
-    public static long countWaysRecursive(int[] coins, int amount) {
-        if (amount < 0) {
-            throw new IllegalArgumentException("amount must not be negative");
-        }
-        if (coins == null) {
-            return amount == 0 ? 1 : 0;
-        }
-        requirePositive(coins);
-        return recurse(coins, amount);
-    }
-
-    private static void requirePositive(int[] coins) {
-        for (int coin : coins) {
-            if (coin <= 0) {
-                throw new IllegalArgumentException("coins must be positive");
-            }
-        }
-    }
-
-    private static long recurse(int[] coins, int remaining) {
-        if (remaining == 0) {
-            return 1;
-        }
-        if (remaining < 0) {
-            return 0;
-        }
-        long count = 0;
-        for (int coin : coins) {
-            count = Math.addExact(count, recurse(coins, remaining - coin));
-        }
-        return count;
     }
 }

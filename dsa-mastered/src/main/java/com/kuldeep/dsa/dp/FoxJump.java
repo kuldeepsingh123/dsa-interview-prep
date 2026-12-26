@@ -1,94 +1,40 @@
 package com.kuldeep.dsa.dp;
 
-import java.util.ArrayList;
-import java.util.List;
-
 /**
- * Problem: A fox starts on one bank of a river and must cross a log of length L to land on
- *          the far bank. It may jump any allowed size (default 1, 2 or 3). Count (or list)
- *          the distinct jump sequences; order matters.
- *          IMPORTANT: the fox starts ON the near bank and must land ON the far bank, so it
- *          covers L + 1 units, not L. crossLog(L) handles that: it returns
- *          countWays(L + 1, {1, 2, 3}). The core methods take the exact distance to cover.
- * Public API: countWays(distance, jumps), listJumpSequences(distance, jumps), crossLog(logLength).
- * Example: jumps [1, 2, 3], log length 3 -> distance 4 -> 7 sequences
- *          (1111, 112, 121, 211, 22, 13, 31)
- * Pattern: Dynamic programming (climbing stairs, generalised)
- * Approach:
- *  - ways[d] = number of jump sequences that cover exactly distance d; ways[0] = 1.
- *  - The last jump could be any allowed size j, so ways[d] = sum of ways[d - j].
- *  - Same recurrence as CoinChangePermutations and CombinationSumOrdered (ordered ways to reach a total).
- *  - Uses long because the count grows exponentially; Math.addExact makes an overflowing
- *    count throw ArithmeticException instead of silently wrapping.
- *  - Backtracking (listJumpSequences) returns the actual sequences: useful for small inputs.
- * Time: O(D * k), D = distance, k = number of jump sizes | Space: O(D)
+ * Classic: Fox Jump / Frog Jump over a log (Easy; LeetCode 70 Climbing Stairs, generalised)
+ *
+ * A fox must cover exactly 'distance' units, and each jump must be one of the sizes in jumps.
+ * Return the number of distinct jump sequences (order matters: 1 + 2 and 2 + 1 differ).
+ * To cross a log of length L the fox starts on one bank and lands on the other, so it
+ * covers L + 1 units: call countWays(L + 1, jumps).
+ *
+ * Example 1: Input: distance = 4 (log of length 3), jumps = [1,2,3]  Output: 7
+ *            Explanation: 1111, 112, 121, 211, 22, 13, 31
+ * Example 2: Input: distance = 3, jumps = [1,2,3]  Output: 4
+ * Example 3: Input: distance = 1, jumps = [2]  Output: 0
+ *
+ * Constraints: 0 <= distance <= 90; 1 <= jumps.length <= 10; 1 <= jumps[i] <= 90;
+ *              all jumps are distinct. Returns a long (counts grow exponentially).
+ *
+ * Approach: DP, like climbing stairs. ways[d] = sequences that cover exactly d, ways[0] = 1;
+ * the last jump can be any size j <= d, so ways[d] = sum of ways[d - j].
+ * Time: O(distance * jumps)  Space: O(distance)
  */
 public final class FoxJump {
-
-    /** Jump sizes used by crossLog(logLength). */
-    private static final int[] DEFAULT_JUMPS = {1, 2, 3};
 
     private FoxJump() {
     }
 
-    /** Crosses a log of the given length with jumps of 1, 2 or 3: countWays(logLength + 1, {1, 2, 3}). */
-    public static long crossLog(int logLength) {
-        if (logLength < 0) {
-            throw new IllegalArgumentException("log length must not be negative");
-        }
-        return countWays(logLength + 1, DEFAULT_JUMPS);
-    }
-
-    /** Core DP: number of ordered jump sequences covering exactly 'distance'. */
     public static long countWays(int distance, int[] jumps) {
-        validate(distance, jumps);
         long[] ways = new long[distance + 1];
-        ways[0] = 1;
+        ways[0] = 1; // already there: the empty sequence
         for (int d = 1; d <= distance; d++) {
             for (int jump : jumps) {
                 if (jump <= d) {
-                    ways[d] = Math.addExact(ways[d], ways[d - jump]);
+                    ways[d] += ways[d - jump];
                 }
             }
         }
         return ways[distance];
-    }
-
-    /** Core backtracking: every ordered jump sequence covering exactly 'distance'. */
-    public static List<List<Integer>> listJumpSequences(int distance, int[] jumps) {
-        validate(distance, jumps);
-        List<List<Integer>> result = new ArrayList<>();
-        backtrack(jumps, distance, new ArrayList<>(), result);
-        return result;
-    }
-
-    private static void backtrack(int[] jumps, int remaining, List<Integer> path,
-                                  List<List<Integer>> result) {
-        if (remaining == 0) {             // landed exactly on the target
-            result.add(new ArrayList<>(path));
-            return;
-        }
-        if (remaining < 0) {              // overshot
-            return;
-        }
-        for (int jump : jumps) {          // try every jump
-            path.add(jump);
-            backtrack(jumps, remaining - jump, path, result);
-            path.remove(path.size() - 1);
-        }
-    }
-
-    private static void validate(int distance, int[] jumps) {
-        if (distance < 0) {
-            throw new IllegalArgumentException("distance must not be negative");
-        }
-        if (jumps == null || jumps.length == 0) {
-            throw new IllegalArgumentException("at least one jump size is required");
-        }
-        for (int jump : jumps) {
-            if (jump <= 0) {
-                throw new IllegalArgumentException("jump sizes must be positive");
-            }
-        }
     }
 }

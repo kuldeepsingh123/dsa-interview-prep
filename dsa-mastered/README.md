@@ -49,7 +49,7 @@ question that has no direct LeetCode equivalent (its difficulty is an estimate).
 | FibonacciSeries | dp | Bottom-up DP | Easy (LC 509) | O(n) | O(1) | Mastered |
 | CoinChangeCombinations | dp | Unbounded DP (count, coins outer) | Medium (LC 518) | O(A · c) | O(A) | Mastered |
 | CoinChangePermutations | dp | DP (count, amount outer) | Medium (LC 377) | O(A · c) | O(A) | Mastered |
-| FoxJump | dp | Climbing stairs, generalised: countWays / listJumpSequences(distance, jumps); crossLog(L) = countWays(L + 1, {1,2,3}) | Easy (LC 70 variant) | O(D · k) | O(D) | Mastered |
+| FoxJump | dp | Climbing stairs, generalised: countWays(distance, jumps); a log of length L is distance L + 1 | Easy (LC 70 variant) | O(D · k) | O(D) | Mastered |
 | JumpGame | greedy | Greedy furthest reach | Medium (LC 55) | O(n) | O(1) | Mastered |
 | LonelyInteger | bits | XOR | Easy (LC 136) | O(n) | O(1) | Mastered |
 | SwapWithoutThirdVariable | bits | XOR / arithmetic | Easy (—) | O(1) | O(1) | Mastered |
