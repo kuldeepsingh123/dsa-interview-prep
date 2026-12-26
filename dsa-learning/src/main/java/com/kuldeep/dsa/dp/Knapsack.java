@@ -21,10 +21,28 @@ public final class Knapsack {
     }
 
     public static int maxValue(int[] weights, int[] values, int capacity) {
-        throw new UnsupportedOperationException("TODO: implement");
+        int[] dp = new int[capacity+1];
+
+        for(int item=0; item < weights.length; item++){
+            for(int w = capacity; w >= weights[item]; w--){
+                dp[w] = Math.max(dp[w], values[item] + dp[w - weights[item]]);
+            }
+        }
+        return dp[capacity];
     }
 
     public static int maxValue2D(int[] weights, int[] values, int capacity) {
-        throw new UnsupportedOperationException("TODO: implement");
+        int[][] dp = new int[weights.length + 1][capacity + 1];
+
+        for(int item=1; item <= weights.length; item++){
+            for(int w = 0; w <= capacity; w++){
+                dp[item][w] = dp[item -1][w];
+                if(w >= weights[item-1]){
+                    dp[item][w] = Math.max(dp[item][w], values[item-1] + dp[item-1][w - weights[item-1]]);
+                }
+            }
+        }
+
+        return dp[weights.length][capacity];
     }
 }

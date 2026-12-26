@@ -1,5 +1,7 @@
 package com.kuldeep.dsa.dp;
 
+import java.util.Arrays;
+
 /**
  * 322. Coin Change (Medium): https://leetcode.com/problems/coin-change/
  *
@@ -17,7 +19,25 @@ public final class MinCoinChange {
     private MinCoinChange() {
     }
 
+    public static void main(String[] arge){
+        int[] coins = {1,2,5};
+        System.out.println("Output: "+ coinChange(coins, 11));
+    }
+
     public static int coinChange(int[] coins, int amount) {
-        throw new UnsupportedOperationException("TODO: implement");
+        int[] dp = new int[amount + 1];
+        Arrays.fill(dp, amount+1);
+
+        dp[0] = 0;
+        for(int a = 1; a <= amount; a++){
+            for(int coin: coins){
+                if(coin <= a){
+                    dp[a] = Math.min(dp[a], dp[a - coin] + 1);
+                }
+            }
+        }
+
+        System.out.println("Output:" + Arrays.toString(dp));
+        return dp[amount] > amount? -1 : dp[amount];
     }
 }
