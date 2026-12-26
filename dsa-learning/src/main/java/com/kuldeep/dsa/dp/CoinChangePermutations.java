@@ -19,7 +19,23 @@ public final class CoinChangePermutations {
     private CoinChangePermutations() {
     }
 
+    public static void main(String[] str){
+        int[] coins = {1,2,3};
+        int amount = 4;
+        System.out.println("Output = "+ countWays(coins, amount));
+    }
+
     public static long countWays(int[] coins, int amount) {
-        throw new UnsupportedOperationException("TODO: implement");
+        long[] ways = new long[amount + 1];
+
+        ways[0] = 1;
+        for(int a =1; a <= amount; a++){
+            for(int coin: coins){
+                if(a >= coin){
+                    ways[a] += ways[a-coin];
+                }
+            }
+        }
+        return ways[amount];
     }
 }

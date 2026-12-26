@@ -17,7 +17,29 @@ public final class MaxConsecutiveOnesIII {
     private MaxConsecutiveOnesIII() {
     }
 
+    public static void main(String[] args){
+        int[] nums = {1,1,1,0,0,0,1,1,1,1,0};
+        int k = 2;
+        System.out.println("Output = "+ longestOnes(nums, k));
+    }
+
     public static int longestOnes(int[] nums, int k) {
-        throw new UnsupportedOperationException("TODO: implement");
+        int zeros = 0;
+        int left = 0;
+        int best = 0;
+        for(int i =0; i < nums.length; i++){
+            if(nums[i] == 0 ){
+                zeros++;
+            }
+
+            while (zeros > k){
+                if(nums[left] == 0){
+                    zeros--;
+                }
+                left++;
+            }
+            best = Math.max(best, i - left + 1);
+        }
+        return best;
     }
 }

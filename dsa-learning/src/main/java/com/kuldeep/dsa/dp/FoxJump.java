@@ -20,6 +20,11 @@ public final class FoxJump {
 
     private FoxJump() {
     }
+    public static void main(String[] args){
+        int distance =3;
+        int[] jumps = {1,2,3};
+        System.out.println("Output = "+ countWays(distance, jumps));
+    }
 
     public static long countWays(int distance, int[] jumps) {
         throw new UnsupportedOperationException("TODO: implement");

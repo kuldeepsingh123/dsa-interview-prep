@@ -16,11 +16,40 @@ public final class FibonacciSeries {
     private FibonacciSeries() {
     }
 
+    public static void main(String[] args){
+        System.out.println("Output: "+ fib(4));
+        System.out.println("Output: "+ fibMemo(4));
+    }
+
     public static long fib(int n) {
-        throw new UnsupportedOperationException("TODO: implement");
+        if(n < 2){
+            return n;
+        }
+
+        long prefix = 0;
+        long suffix = 1;
+        for(int i= 1; i  < n; i++){
+            long temp = prefix + suffix;
+            prefix = suffix;
+            suffix = temp;
+        }
+
+        return suffix;
     }
 
     public static long fibMemo(int n) {
-        throw new UnsupportedOperationException("TODO: implement");
+        return fibMemo(n, new long[n + 1]);
+    }
+
+    public static long fibMemo(int n, long[] memo){
+        if(n < 2){
+            return n;
+        }
+
+        if(memo[n] == 0){
+            memo[n] = fibMemo(n -1, memo) + fibMemo(n -2, memo);
+        }
+
+        return memo[n];
     }
 }

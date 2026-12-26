@@ -17,7 +17,29 @@ public final class LongestRepeatingCharacterReplacement {
     private LongestRepeatingCharacterReplacement() {
     }
 
-    public static int characterReplacement(String s, int k) {
-        throw new UnsupportedOperationException("TODO: implement");
+    public static void main(String[] args){
+        String str = "ABAB";
+        int k = 2;
+        System.out.println("Output = "+ characterReplacement(str, k));
     }
+
+    public static int characterReplacement(String s, int k) {
+
+        int left = 0;
+        int freq = 0;
+        int maxLength = 0;
+        int[] arr = new int[26];
+        for(int right = 0; right < s.length(); right++){
+            freq = Math.max(freq, ++arr[s.charAt(right) - 'A']);
+            if(right - left + 1 - freq > k){
+                arr[s.charAt(left) - 'A']--;
+                left++;
+            }
+            maxLength = Math.max(maxLength, right - left + 1);
+        }
+
+        return maxLength;
+    }
+
+
 }
