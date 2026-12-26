@@ -34,6 +34,14 @@ question that has no direct LeetCode equivalent (its difficulty is an estimate).
 | ReverseString | twopointers | Two pointers (converging) | Easy (LC 344) | O(n) | O(1) | Mastered |
 | TrappingRainWater | twopointers | Two pointers + running max | Hard (LC 42) | O(n) | O(1) | Mastered |
 | LongestSubstringWithoutRepeating | slidingwindow | Sliding window (variable) | Medium (LC 3) | O(n) | O(k) | Mastered |
+| MaxSumSubarrayOfSizeK | slidingwindow | Sliding window (fixed size) | Easy (—) | O(n) | O(1) | Learning |
+| PermutationInString | slidingwindow | Sliding window (fixed size) + letter counts | Medium (LC 567) | O(n) | O(1) | Learning |
+| LongestRepeatingCharacterReplacement | slidingwindow | Sliding window (variable) + max frequency | Medium (LC 424) | O(n) | O(1) | Learning |
+| MaxConsecutiveOnesIII | slidingwindow | Sliding window (variable, at most k zeros) | Medium (LC 1004) | O(n) | O(1) | Learning |
+| SubarraySumEqualsK | prefixsum | Prefix sum + hash map (count) | Medium (LC 560) | O(n) | O(n) | Learning |
+| ValidParentheses | stack | Stack of expected closers | Easy (LC 20) | O(n) | O(n) | Learning |
+| DailyTemperatures | stack | Monotonic stack (indices) | Medium (LC 739) | O(n) | O(n) | Learning |
+| MergeIntervals | intervals | Sort by start + sweep | Medium (LC 56) | O(n log n) | O(n) | Learning |
 | BinarySearch | binarysearch | Binary search | Easy (LC 704) | O(log n) | O(1) | Mastered |
 | MergeSortedLists | linkedlist | Dummy head + two pointers | Easy (LC 21) | O(m + n) | O(1) | Mastered |
 | RemoveNthNodeFromEnd | linkedlist | Two pointers (fixed gap) | Medium (LC 19) | O(n) | O(1) | Mastered |
