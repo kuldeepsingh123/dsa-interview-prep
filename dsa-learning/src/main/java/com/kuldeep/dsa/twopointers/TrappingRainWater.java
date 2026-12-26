@@ -26,6 +26,28 @@ public final class TrappingRainWater {
     }
 
     public static long trap(int[] height) {
-        throw new UnsupportedOperationException("TODO: implement");
+        if(height == null || height.length < 3){
+            return 0;
+        }
+
+        int left = 0;
+        int right = height.length -1;
+        int leftMax =0 ;
+        int rightMax = 0;
+        long trappedWater =0;
+
+        while(left <= right){
+            if(height[left] < height[right]){
+                leftMax = Math.max(leftMax, height[left]);
+                trappedWater +=(long) leftMax - height[left];
+                left++;
+            } else{
+                rightMax = Math.max(rightMax, height[right]);
+                trappedWater +=(long) rightMax - height[right];
+                right--;
+            }
+        }
+
+        return trappedWater;
     }
 }

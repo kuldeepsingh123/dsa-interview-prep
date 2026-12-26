@@ -1,5 +1,7 @@
 package com.kuldeep.dsa.arrays;
 
+import java.util.Arrays;
+
 /**
  * Product of Array Except Self (LeetCode 238, Medium)
  *
@@ -26,6 +28,26 @@ public final class ProductExceptSelf {
     }
 
     public static int[] productExceptSelf(int[] nums) {
-        throw new UnsupportedOperationException("TODO: implement");
+        if(nums == null || nums.length ==0){
+            return new int[0];
+        }
+
+        int[] output = new int[nums.length];
+        int prefix = 1;
+        System.out.println("nums = " + Arrays.toString(output));
+        for(int i=0; i < nums.length; i++){
+            output[i] = prefix;
+            prefix = prefix * nums[i];
+        }
+        System.out.println("prefix = " + Arrays.toString(output));
+
+        int suffix = 1;
+        for(int i = nums.length-1; i >=0; i--){
+            output[i] = output[i] * suffix;
+            suffix = suffix * nums[i];
+        }
+        System.out.println("output = " + Arrays.toString(output));
+
+        return output;
     }
 }

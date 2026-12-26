@@ -29,6 +29,35 @@ public final class StringToInteger {
     }
 
     public static int myAtoi(String text) {
-        throw new UnsupportedOperationException("TODO: implement");
+        if(text == null || text.isEmpty()){
+            return 0;
+        }
+        int length = text.length();
+        int index = 0;
+        while(index < length && text.charAt(index) == ' '){
+            index++;
+        }
+
+        int sign = 1;
+        if(index < length && (text.charAt(index) == '+' || text.charAt(index) == '-')){
+            if(text.charAt(index) == '-'){
+                sign = -1;
+            }
+            index++;
+        }
+
+        int number = 0;
+        while(index < length && Character.isDigit(text.charAt(index))){
+            int digit = text.charAt(index) - '0';
+
+            if(number > (Integer.MAX_VALUE - digit)/10){
+                return sign == -1? Integer.MIN_VALUE : Integer.MAX_VALUE;
+            }
+
+            number = number * 10 + digit;
+            index++;
+        }
+
+        return number * sign;
     }
 }
